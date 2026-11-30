@@ -1,0 +1,794 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 25 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 882 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Wage and Tax Statement - Form W-2) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025                  Copy B - Employee record) Tj
+1 0 0 1 58 711 Tm (Employer: Example Manufacturing 901) Tj
+1 0 0 1 58 694 Tm (Employee: Sample Borrower 901             SSN: XXX-XX-0000) Tj
+1 0 0 1 58 677 Tm (1 Wages, tips, other compensation: 152100.00) Tj
+1 0 0 1 58 660 Tm (2 Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 643 Tm (3 Social security wages: 82000.00) Tj
+1 0 0 1 58 626 Tm (4 Social security tax withheld: 5084.00) Tj
+1 0 0 1 58 609 Tm (5 Medicare wages and tips: 82000.00) Tj
+1 0 0 1 58 592 Tm (6 Medicare tax withheld: 1189.00) Tj
+1 0 0 1 58 575 Tm (12a Code D - Retirement plan contribution: 4100.00) Tj
+1 0 0 1 58 558 Tm (15 State: ZZ       16 State wages: 82000.00) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2074 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Example Community Bank - Account Statement) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 01, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16377.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/05      Grocery purchase                  28.00        101.00) Tj
+1 0 0 1 68 592 Tm (10/06      Utility payment                   31.00        102.00) Tj
+1 0 0 1 68 575 Tm (10/07      Transfer                          34.00        103.00) Tj
+1 0 0 1 68 558 Tm (10/08      Payroll deposit                   37.00        104.00) Tj
+1 0 0 1 68 541 Tm (10/09      Grocery purchase                  40.00        105.00) Tj
+1 0 0 1 68 524 Tm (10/10      Utility payment                   43.00        106.00) Tj
+1 0 0 1 68 507 Tm (10/11      Transfer                          46.00        107.00) Tj
+1 0 0 1 68 490 Tm (10/12      Payroll deposit                   49.00        108.00) Tj
+1 0 0 1 68 473 Tm (10/13      Grocery purchase                  52.00        109.00) Tj
+1 0 0 1 68 456 Tm (10/14      Utility payment                   55.00        110.00) Tj
+1 0 0 1 68 439 Tm (10/15      Transfer                          58.00        111.00) Tj
+1 0 0 1 68 422 Tm (10/16      Payroll deposit                   61.00        112.00) Tj
+1 0 0 1 68 405 Tm (10/17      Grocery purchase                  64.00        113.00) Tj
+1 0 0 1 68 388 Tm (10/18      Utility payment                   67.00        114.00) Tj
+1 0 0 1 68 371 Tm (10/19      Transfer                          70.00        115.00) Tj
+1 0 0 1 68 354 Tm (10/20      Payroll deposit                   73.00        116.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2060 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Account transaction activity) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 01, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16377.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/08      Grocery purchase                  28.00        101.00) Tj
+1 0 0 1 68 592 Tm (10/09      Utility payment                   31.00        102.00) Tj
+1 0 0 1 68 575 Tm (10/10      Transfer                          34.00        103.00) Tj
+1 0 0 1 68 558 Tm (10/11      Payroll deposit                   37.00        104.00) Tj
+1 0 0 1 68 541 Tm (10/12      Grocery purchase                  40.00        105.00) Tj
+1 0 0 1 68 524 Tm (10/13      Utility payment                   43.00        106.00) Tj
+1 0 0 1 68 507 Tm (10/14      Transfer                          46.00        107.00) Tj
+1 0 0 1 68 490 Tm (10/15      Payroll deposit                   49.00        108.00) Tj
+1 0 0 1 68 473 Tm (10/16      Grocery purchase                  52.00        109.00) Tj
+1 0 0 1 68 456 Tm (10/17      Utility payment                   55.00        110.00) Tj
+1 0 0 1 68 439 Tm (10/18      Transfer                          58.00        111.00) Tj
+1 0 0 1 68 422 Tm (10/19      Payroll deposit                   61.00        112.00) Tj
+1 0 0 1 68 405 Tm (10/20      Grocery purchase                  64.00        113.00) Tj
+1 0 0 1 68 388 Tm (10/21      Utility payment                   67.00        114.00) Tj
+1 0 0 1 68 371 Tm (10/22      Transfer                          70.00        115.00) Tj
+1 0 0 1 68 354 Tm (10/23      Payroll deposit                   73.00        116.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2067 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Checking account activity continued) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 01, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16377.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/11      Grocery purchase                  28.00        101.00) Tj
+1 0 0 1 68 592 Tm (10/12      Utility payment                   31.00        102.00) Tj
+1 0 0 1 68 575 Tm (10/13      Transfer                          34.00        103.00) Tj
+1 0 0 1 68 558 Tm (10/14      Payroll deposit                   37.00        104.00) Tj
+1 0 0 1 68 541 Tm (10/15      Grocery purchase                  40.00        105.00) Tj
+1 0 0 1 68 524 Tm (10/16      Utility payment                   43.00        106.00) Tj
+1 0 0 1 68 507 Tm (10/17      Transfer                          46.00        107.00) Tj
+1 0 0 1 68 490 Tm (10/18      Payroll deposit                   49.00        108.00) Tj
+1 0 0 1 68 473 Tm (10/19      Grocery purchase                  52.00        109.00) Tj
+1 0 0 1 68 456 Tm (10/20      Utility payment                   55.00        110.00) Tj
+1 0 0 1 68 439 Tm (10/21      Transfer                          58.00        111.00) Tj
+1 0 0 1 68 422 Tm (10/22      Payroll deposit                   61.00        112.00) Tj
+1 0 0 1 68 405 Tm (10/23      Grocery purchase                  64.00        113.00) Tj
+1 0 0 1 68 388 Tm (10/24      Utility payment                   67.00        114.00) Tj
+1 0 0 1 68 371 Tm (10/25      Transfer                          70.00        115.00) Tj
+1 0 0 1 68 354 Tm (10/26      Payroll deposit                   73.00        116.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 2057 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Statement account summary) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 01, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16377.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/14      Grocery purchase                  28.00        101.00) Tj
+1 0 0 1 68 592 Tm (10/15      Utility payment                   31.00        102.00) Tj
+1 0 0 1 68 575 Tm (10/16      Transfer                          34.00        103.00) Tj
+1 0 0 1 68 558 Tm (10/17      Payroll deposit                   37.00        104.00) Tj
+1 0 0 1 68 541 Tm (10/18      Grocery purchase                  40.00        105.00) Tj
+1 0 0 1 68 524 Tm (10/19      Utility payment                   43.00        106.00) Tj
+1 0 0 1 68 507 Tm (10/20      Transfer                          46.00        107.00) Tj
+1 0 0 1 68 490 Tm (10/21      Payroll deposit                   49.00        108.00) Tj
+1 0 0 1 68 473 Tm (10/22      Grocery purchase                  52.00        109.00) Tj
+1 0 0 1 68 456 Tm (10/23      Utility payment                   55.00        110.00) Tj
+1 0 0 1 68 439 Tm (10/24      Transfer                          58.00        111.00) Tj
+1 0 0 1 68 422 Tm (10/25      Payroll deposit                   61.00        112.00) Tj
+1 0 0 1 68 405 Tm (10/26      Grocery purchase                  64.00        113.00) Tj
+1 0 0 1 68 388 Tm (10/27      Utility payment                   67.00        114.00) Tj
+1 0 0 1 68 371 Tm (10/28      Transfer                          70.00        115.00) Tj
+1 0 0 1 68 354 Tm (10/01      Payroll deposit                   73.00        116.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 2074 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Example Community Bank - Account Statement) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/05      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/06      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/07      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/08      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/09      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/10      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/11      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/12      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/13      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/14      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/15      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/16      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/17      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/18      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/19      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/20      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2060 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Account transaction activity) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/08      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/09      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/10      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/11      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/12      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/13      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/14      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/15      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/16      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/17      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/18      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/19      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/20      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/21      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/22      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/23      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 2067 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Checking account activity continued) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/11      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/12      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/13      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/14      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/15      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/16      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/17      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/18      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/19      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/20      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/21      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/22      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/23      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/24      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/25      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/26      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 2057 >>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Statement account summary) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/14      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/15      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/16      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/17      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/18      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/19      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/20      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/21      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/22      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/23      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/24      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/25      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/26      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/27      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/28      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/01      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 1113 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Example Payroll Services - Earnings Statement) Tj
+1 0 0 1 58 728 Tm (Employee: Sample Borrower 901        Employee reference: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Pay period: October 01 - October 15, 2025) Tj
+1 0 0 1 58 694 Tm (Employer: Example Manufacturing) Tj
+1 0 0 1 58 677 Tm (Earnings                 Current               Year to date) Tj
+1 0 0 1 58 660 Tm (Regular hours: 80.00     3200.00               64000.00) Tj
+1 0 0 1 58 643 Tm (Overtime hours: 4.00      240.00                2200.00) Tj
+1 0 0 1 58 626 Tm (Gross earnings:          3440.00               66200.00) Tj
+1 0 0 1 58 609 Tm (Federal withholding:      410.00                8200.00) Tj
+1 0 0 1 58 592 Tm (Social security:          213.28                4104.40) Tj
+1 0 0 1 58 575 Tm (Medicare:                  49.88                 959.90) Tj
+1 0 0 1 58 558 Tm (Retirement deduction:     172.00                3310.00) Tj
+1 0 0 1 58 541 Tm (Net pay: 3495.84) Tj
+1 0 0 1 58 524 Tm (Direct deposit: TEST CHECKING ACCOUNT) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 1091 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Payroll earnings detail) Tj
+1 0 0 1 58 728 Tm (Employee: Sample Borrower 901        Employee reference: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Pay period: October 01 - October 15, 2025) Tj
+1 0 0 1 58 694 Tm (Employer: Example Manufacturing) Tj
+1 0 0 1 58 677 Tm (Earnings                 Current               Year to date) Tj
+1 0 0 1 58 660 Tm (Regular hours: 80.00     3200.00               64000.00) Tj
+1 0 0 1 58 643 Tm (Overtime hours: 4.00      240.00                2200.00) Tj
+1 0 0 1 58 626 Tm (Gross earnings:          3440.00               66200.00) Tj
+1 0 0 1 58 609 Tm (Federal withholding:      410.00                8200.00) Tj
+1 0 0 1 58 592 Tm (Social security:          213.28                4104.40) Tj
+1 0 0 1 58 575 Tm (Medicare:                  49.88                 959.90) Tj
+1 0 0 1 58 558 Tm (Retirement deduction:     172.00                3310.00) Tj
+1 0 0 1 58 541 Tm (Net pay: 3495.84) Tj
+1 0 0 1 58 524 Tm (Direct deposit: TEST CHECKING ACCOUNT) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 1025 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Form 1040 - Individual Income Tax Return) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025) Tj
+1 0 0 1 58 711 Tm (Taxpayer: Sample Borrower 901                SSN: XXX-XX-0000) Tj
+1 0 0 1 58 694 Tm (Filing status: Married filing jointly) Tj
+1 0 0 1 58 677 Tm (Address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 660 Tm (Wages, salaries and tips: 82000.00) Tj
+1 0 0 1 58 643 Tm (Taxable interest: 340.00) Tj
+1 0 0 1 58 626 Tm (Ordinary dividends: 120.00) Tj
+1 0 0 1 58 609 Tm (Adjusted gross income: 82460.00) Tj
+1 0 0 1 58 592 Tm (Standard deduction: 30000.00) Tj
+1 0 0 1 58 575 Tm (Taxable income: 52460.00) Tj
+1 0 0 1 58 558 Tm (Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 541 Tm (Estimated tax payments: 0.00) Tj
+1 0 0 1 58 524 Tm (Refund amount: 2184.00) Tj
+1 0 0 1 58 507 Tm (Paid preparer: Example Tax Preparation) Tj
+1 0 0 1 58 490 Tm (Illustrative figures only; not an official IRS form.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 30 0 R >>
+endobj
+30 0 obj
+<< /Length 1012 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Form 1040 - Tax and credits) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025) Tj
+1 0 0 1 58 711 Tm (Taxpayer: Sample Borrower 901                SSN: XXX-XX-0000) Tj
+1 0 0 1 58 694 Tm (Filing status: Married filing jointly) Tj
+1 0 0 1 58 677 Tm (Address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 660 Tm (Wages, salaries and tips: 82000.00) Tj
+1 0 0 1 58 643 Tm (Taxable interest: 340.00) Tj
+1 0 0 1 58 626 Tm (Ordinary dividends: 120.00) Tj
+1 0 0 1 58 609 Tm (Adjusted gross income: 82460.00) Tj
+1 0 0 1 58 592 Tm (Standard deduction: 30000.00) Tj
+1 0 0 1 58 575 Tm (Taxable income: 52460.00) Tj
+1 0 0 1 58 558 Tm (Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 541 Tm (Estimated tax payments: 0.00) Tj
+1 0 0 1 58 524 Tm (Refund amount: 2184.00) Tj
+1 0 0 1 58 507 Tm (Paid preparer: Example Tax Preparation) Tj
+1 0 0 1 58 490 Tm (Illustrative figures only; not an official IRS form.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 32 0 R >>
+endobj
+32 0 obj
+<< /Length 1015 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Schedule 1 - Additional Income) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025) Tj
+1 0 0 1 58 711 Tm (Taxpayer: Sample Borrower 901                SSN: XXX-XX-0000) Tj
+1 0 0 1 58 694 Tm (Filing status: Married filing jointly) Tj
+1 0 0 1 58 677 Tm (Address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 660 Tm (Wages, salaries and tips: 82000.00) Tj
+1 0 0 1 58 643 Tm (Taxable interest: 340.00) Tj
+1 0 0 1 58 626 Tm (Ordinary dividends: 120.00) Tj
+1 0 0 1 58 609 Tm (Adjusted gross income: 82460.00) Tj
+1 0 0 1 58 592 Tm (Standard deduction: 30000.00) Tj
+1 0 0 1 58 575 Tm (Taxable income: 52460.00) Tj
+1 0 0 1 58 558 Tm (Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 541 Tm (Estimated tax payments: 0.00) Tj
+1 0 0 1 58 524 Tm (Refund amount: 2184.00) Tj
+1 0 0 1 58 507 Tm (Paid preparer: Example Tax Preparation) Tj
+1 0 0 1 58 490 Tm (Illustrative figures only; not an official IRS form.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 34 0 R >>
+endobj
+34 0 obj
+<< /Length 1017 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Schedule A - Itemized Deductions) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025) Tj
+1 0 0 1 58 711 Tm (Taxpayer: Sample Borrower 901                SSN: XXX-XX-0000) Tj
+1 0 0 1 58 694 Tm (Filing status: Married filing jointly) Tj
+1 0 0 1 58 677 Tm (Address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 660 Tm (Wages, salaries and tips: 82000.00) Tj
+1 0 0 1 58 643 Tm (Taxable interest: 340.00) Tj
+1 0 0 1 58 626 Tm (Ordinary dividends: 120.00) Tj
+1 0 0 1 58 609 Tm (Adjusted gross income: 82460.00) Tj
+1 0 0 1 58 592 Tm (Standard deduction: 30000.00) Tj
+1 0 0 1 58 575 Tm (Taxable income: 52460.00) Tj
+1 0 0 1 58 558 Tm (Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 541 Tm (Estimated tax payments: 0.00) Tj
+1 0 0 1 58 524 Tm (Refund amount: 2184.00) Tj
+1 0 0 1 58 507 Tm (Paid preparer: Example Tax Preparation) Tj
+1 0 0 1 58 490 Tm (Illustrative figures only; not an official IRS form.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 36 0 R >>
+endobj
+36 0 obj
+<< /Length 1029 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Schedule B - Interest and Ordinary Dividends) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025) Tj
+1 0 0 1 58 711 Tm (Taxpayer: Sample Borrower 901                SSN: XXX-XX-0000) Tj
+1 0 0 1 58 694 Tm (Filing status: Married filing jointly) Tj
+1 0 0 1 58 677 Tm (Address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 660 Tm (Wages, salaries and tips: 82000.00) Tj
+1 0 0 1 58 643 Tm (Taxable interest: 340.00) Tj
+1 0 0 1 58 626 Tm (Ordinary dividends: 120.00) Tj
+1 0 0 1 58 609 Tm (Adjusted gross income: 82460.00) Tj
+1 0 0 1 58 592 Tm (Standard deduction: 30000.00) Tj
+1 0 0 1 58 575 Tm (Taxable income: 52460.00) Tj
+1 0 0 1 58 558 Tm (Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 541 Tm (Estimated tax payments: 0.00) Tj
+1 0 0 1 58 524 Tm (Refund amount: 2184.00) Tj
+1 0 0 1 58 507 Tm (Paid preparer: Example Tax Preparation) Tj
+1 0 0 1 58 490 Tm (Illustrative figures only; not an official IRS form.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+37 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 38 0 R >>
+endobj
+38 0 obj
+<< /Length 1093 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Uniform Residential Loan Application) Tj
+1 0 0 1 58 728 Tm (Borrower: Sample Borrower 901       Application: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Section 1: Borrower information) Tj
+1 0 0 1 58 694 Tm (Current address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Employment: Example Manufacturing - Salaried) Tj
+1 0 0 1 58 660 Tm (Monthly income: 6833.33) Tj
+1 0 0 1 58 643 Tm (Section 2: Financial information) Tj
+1 0 0 1 58 626 Tm (Checking account: 15400.00     Savings account: 32000.00) Tj
+1 0 0 1 58 609 Tm (Vehicle installment: 420.00 monthly) Tj
+1 0 0 1 58 592 Tm (Section 3: Property and loan) Tj
+1 0 0 1 58 575 Tm (Property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 558 Tm (Loan purpose: Purchase        Occupancy: Primary residence) Tj
+1 0 0 1 58 541 Tm (Requested loan amount: 320000.00) Tj
+1 0 0 1 58 524 Tm (Purchase price: 400000.00      Term: 360 months) Tj
+1 0 0 1 58 507 Tm (Borrower acknowledgment: Unsigned synthetic sample) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+39 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 40 0 R >>
+endobj
+40 0 obj
+<< /Length 1088 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Borrower assets and liabilities) Tj
+1 0 0 1 58 728 Tm (Borrower: Sample Borrower 901       Application: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Section 1: Borrower information) Tj
+1 0 0 1 58 694 Tm (Current address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Employment: Example Manufacturing - Salaried) Tj
+1 0 0 1 58 660 Tm (Monthly income: 6833.33) Tj
+1 0 0 1 58 643 Tm (Section 2: Financial information) Tj
+1 0 0 1 58 626 Tm (Checking account: 15400.00     Savings account: 32000.00) Tj
+1 0 0 1 58 609 Tm (Vehicle installment: 420.00 monthly) Tj
+1 0 0 1 58 592 Tm (Section 3: Property and loan) Tj
+1 0 0 1 58 575 Tm (Property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 558 Tm (Loan purpose: Purchase        Occupancy: Primary residence) Tj
+1 0 0 1 58 541 Tm (Requested loan amount: 320000.00) Tj
+1 0 0 1 58 524 Tm (Purchase price: 400000.00      Term: 360 months) Tj
+1 0 0 1 58 507 Tm (Borrower acknowledgment: Unsigned synthetic sample) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+41 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 42 0 R >>
+endobj
+42 0 obj
+<< /Length 1086 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Property and loan information) Tj
+1 0 0 1 58 728 Tm (Borrower: Sample Borrower 901       Application: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Section 1: Borrower information) Tj
+1 0 0 1 58 694 Tm (Current address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Employment: Example Manufacturing - Salaried) Tj
+1 0 0 1 58 660 Tm (Monthly income: 6833.33) Tj
+1 0 0 1 58 643 Tm (Section 2: Financial information) Tj
+1 0 0 1 58 626 Tm (Checking account: 15400.00     Savings account: 32000.00) Tj
+1 0 0 1 58 609 Tm (Vehicle installment: 420.00 monthly) Tj
+1 0 0 1 58 592 Tm (Section 3: Property and loan) Tj
+1 0 0 1 58 575 Tm (Property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 558 Tm (Loan purpose: Purchase        Occupancy: Primary residence) Tj
+1 0 0 1 58 541 Tm (Requested loan amount: 320000.00) Tj
+1 0 0 1 58 524 Tm (Purchase price: 400000.00      Term: 360 months) Tj
+1 0 0 1 58 507 Tm (Borrower acknowledgment: Unsigned synthetic sample) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+43 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 44 0 R >>
+endobj
+44 0 obj
+<< /Length 1089 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Declarations and acknowledgments) Tj
+1 0 0 1 58 728 Tm (Borrower: Sample Borrower 901       Application: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Section 1: Borrower information) Tj
+1 0 0 1 58 694 Tm (Current address: 100 Example Lane, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Employment: Example Manufacturing - Salaried) Tj
+1 0 0 1 58 660 Tm (Monthly income: 6833.33) Tj
+1 0 0 1 58 643 Tm (Section 2: Financial information) Tj
+1 0 0 1 58 626 Tm (Checking account: 15400.00     Savings account: 32000.00) Tj
+1 0 0 1 58 609 Tm (Vehicle installment: 420.00 monthly) Tj
+1 0 0 1 58 592 Tm (Section 3: Property and loan) Tj
+1 0 0 1 58 575 Tm (Property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 558 Tm (Loan purpose: Purchase        Occupancy: Primary residence) Tj
+1 0 0 1 58 541 Tm (Requested loan amount: 320000.00) Tj
+1 0 0 1 58 524 Tm (Purchase price: 400000.00      Term: 360 months) Tj
+1 0 0 1 58 507 Tm (Borrower acknowledgment: Unsigned synthetic sample) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+45 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 46 0 R >>
+endobj
+46 0 obj
+<< /Length 905 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Example Home Insurance - Declarations) Tj
+1 0 0 1 58 728 Tm (Named insured: Sample Borrower 901        Policy: DEMO-HO-901) Tj
+1 0 0 1 58 711 Tm (Policy period: November 01, 2025 - November 01, 2026) Tj
+1 0 0 1 58 694 Tm (Insured property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Coverage A - Dwelling: 400000.00) Tj
+1 0 0 1 58 660 Tm (Coverage B - Other structures: 40000.00) Tj
+1 0 0 1 58 643 Tm (Coverage C - Personal property: 200000.00) Tj
+1 0 0 1 58 626 Tm (Coverage D - Loss of use: 80000.00) Tj
+1 0 0 1 58 609 Tm (Personal liability: 300000.00) Tj
+1 0 0 1 58 592 Tm (Deductible: 2500.00            Annual premium: 1840.00) Tj
+1 0 0 1 58 575 Tm (Mortgagee: Example Lending Corporation) Tj
+1 0 0 1 58 558 Tm (Endorsements: Replacement cost, water backup) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+47 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 48 0 R >>
+endobj
+48 0 obj
+<< /Length 903 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Homeowners policy coverage schedule) Tj
+1 0 0 1 58 728 Tm (Named insured: Sample Borrower 901        Policy: DEMO-HO-901) Tj
+1 0 0 1 58 711 Tm (Policy period: November 01, 2025 - November 01, 2026) Tj
+1 0 0 1 58 694 Tm (Insured property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Coverage A - Dwelling: 400000.00) Tj
+1 0 0 1 58 660 Tm (Coverage B - Other structures: 40000.00) Tj
+1 0 0 1 58 643 Tm (Coverage C - Personal property: 200000.00) Tj
+1 0 0 1 58 626 Tm (Coverage D - Loss of use: 80000.00) Tj
+1 0 0 1 58 609 Tm (Personal liability: 300000.00) Tj
+1 0 0 1 58 592 Tm (Deductible: 2500.00            Annual premium: 1840.00) Tj
+1 0 0 1 58 575 Tm (Mortgagee: Example Lending Corporation) Tj
+1 0 0 1 58 558 Tm (Endorsements: Replacement cost, water backup) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 50 0 R >>
+endobj
+50 0 obj
+<< /Length 1113 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Example Payroll Services - Earnings Statement) Tj
+1 0 0 1 58 728 Tm (Employee: Sample Borrower 901        Employee reference: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Pay period: October 02 - October 15, 2025) Tj
+1 0 0 1 58 694 Tm (Employer: Example Manufacturing) Tj
+1 0 0 1 58 677 Tm (Earnings                 Current               Year to date) Tj
+1 0 0 1 58 660 Tm (Regular hours: 80.00     3200.00               64000.00) Tj
+1 0 0 1 58 643 Tm (Overtime hours: 4.00      240.00                2200.00) Tj
+1 0 0 1 58 626 Tm (Gross earnings:          3440.00               66200.00) Tj
+1 0 0 1 58 609 Tm (Federal withholding:      410.00                8200.00) Tj
+1 0 0 1 58 592 Tm (Social security:          213.28                4104.40) Tj
+1 0 0 1 58 575 Tm (Medicare:                  49.88                 959.90) Tj
+1 0 0 1 58 558 Tm (Retirement deduction:     172.00                3310.00) Tj
+1 0 0 1 58 541 Tm (Net pay: 3495.84) Tj
+1 0 0 1 58 524 Tm (Direct deposit: TEST CHECKING ACCOUNT) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+51 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 52 0 R >>
+endobj
+52 0 obj
+<< /Length 1091 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Payroll earnings detail) Tj
+1 0 0 1 58 728 Tm (Employee: Sample Borrower 901        Employee reference: DEMO-901) Tj
+1 0 0 1 58 711 Tm (Pay period: October 02 - October 15, 2025) Tj
+1 0 0 1 58 694 Tm (Employer: Example Manufacturing) Tj
+1 0 0 1 58 677 Tm (Earnings                 Current               Year to date) Tj
+1 0 0 1 58 660 Tm (Regular hours: 80.00     3200.00               64000.00) Tj
+1 0 0 1 58 643 Tm (Overtime hours: 4.00      240.00                2200.00) Tj
+1 0 0 1 58 626 Tm (Gross earnings:          3440.00               66200.00) Tj
+1 0 0 1 58 609 Tm (Federal withholding:      410.00                8200.00) Tj
+1 0 0 1 58 592 Tm (Social security:          213.28                4104.40) Tj
+1 0 0 1 58 575 Tm (Medicare:                  49.88                 959.90) Tj
+1 0 0 1 58 558 Tm (Retirement deduction:     172.00                3310.00) Tj
+1 0 0 1 58 541 Tm (Net pay: 3495.84) Tj
+1 0 0 1 58 524 Tm (Direct deposit: TEST CHECKING ACCOUNT) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+53 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 54 0 R >>
+endobj
+54 0 obj
+<< /Length 882 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Wage and Tax Statement - Form W-2) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025                  Copy B - Employee record) Tj
+1 0 0 1 58 711 Tm (Employer: Example Manufacturing 901) Tj
+1 0 0 1 58 694 Tm (Employee: Sample Borrower 901             SSN: XXX-XX-0000) Tj
+1 0 0 1 58 677 Tm (1 Wages, tips, other compensation: 152100.00) Tj
+1 0 0 1 58 660 Tm (2 Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 643 Tm (3 Social security wages: 82000.00) Tj
+1 0 0 1 58 626 Tm (4 Social security tax withheld: 5084.00) Tj
+1 0 0 1 58 609 Tm (5 Medicare wages and tips: 82000.00) Tj
+1 0 0 1 58 592 Tm (6 Medicare tax withheld: 1189.00) Tj
+1 0 0 1 58 575 Tm (12a Code D - Retirement plan contribution: 4100.00) Tj
+1 0 0 1 58 558 Tm (15 State: ZZ       16 State wages: 82000.00) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+xref
+0 55
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000282 00000 n 
+0000000352 00000 n 
+0000000420 00000 n 
+0000000556 00000 n 
+0000001488 00000 n 
+0000001624 00000 n 
+0000003749 00000 n 
+0000003886 00000 n 
+0000005998 00000 n 
+0000006136 00000 n 
+0000008255 00000 n 
+0000008393 00000 n 
+0000010502 00000 n 
+0000010640 00000 n 
+0000012766 00000 n 
+0000012904 00000 n 
+0000015016 00000 n 
+0000015154 00000 n 
+0000017273 00000 n 
+0000017411 00000 n 
+0000019520 00000 n 
+0000019658 00000 n 
+0000020823 00000 n 
+0000020961 00000 n 
+0000022104 00000 n 
+0000022242 00000 n 
+0000023319 00000 n 
+0000023457 00000 n 
+0000024521 00000 n 
+0000024659 00000 n 
+0000025726 00000 n 
+0000025864 00000 n 
+0000026933 00000 n 
+0000027071 00000 n 
+0000028152 00000 n 
+0000028290 00000 n 
+0000029435 00000 n 
+0000029573 00000 n 
+0000030713 00000 n 
+0000030851 00000 n 
+0000031989 00000 n 
+0000032127 00000 n 
+0000033268 00000 n 
+0000033406 00000 n 
+0000034362 00000 n 
+0000034500 00000 n 
+0000035454 00000 n 
+0000035592 00000 n 
+0000036757 00000 n 
+0000036895 00000 n 
+0000038038 00000 n 
+0000038176 00000 n 
+trailer
+<< /Size 55 /Root 1 0 R >>
+startxref
+39109
+%%EOF

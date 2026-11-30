@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 905 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Example Home Insurance - Declarations) Tj
+1 0 0 1 58 728 Tm (Named insured: Sample Borrower 901        Policy: DEMO-HO-901) Tj
+1 0 0 1 58 711 Tm (Policy period: November 01, 2025 - November 01, 2026) Tj
+1 0 0 1 58 694 Tm (Insured property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Coverage A - Dwelling: 400000.00) Tj
+1 0 0 1 58 660 Tm (Coverage B - Other structures: 40000.00) Tj
+1 0 0 1 58 643 Tm (Coverage C - Personal property: 200000.00) Tj
+1 0 0 1 58 626 Tm (Coverage D - Loss of use: 80000.00) Tj
+1 0 0 1 58 609 Tm (Personal liability: 300000.00) Tj
+1 0 0 1 58 592 Tm (Deductible: 2500.00            Annual premium: 1840.00) Tj
+1 0 0 1 58 575 Tm (Mortgagee: Example Lending Corporation) Tj
+1 0 0 1 58 558 Tm (Endorsements: Replacement cost, water backup) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 903 >>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Homeowners policy coverage schedule) Tj
+1 0 0 1 58 728 Tm (Named insured: Sample Borrower 901        Policy: DEMO-HO-901) Tj
+1 0 0 1 58 711 Tm (Policy period: November 01, 2025 - November 01, 2026) Tj
+1 0 0 1 58 694 Tm (Insured property: 200 Sample Avenue, Sample City, ZZ 00000) Tj
+1 0 0 1 58 677 Tm (Coverage A - Dwelling: 400000.00) Tj
+1 0 0 1 58 660 Tm (Coverage B - Other structures: 40000.00) Tj
+1 0 0 1 58 643 Tm (Coverage C - Personal property: 200000.00) Tj
+1 0 0 1 58 626 Tm (Coverage D - Loss of use: 80000.00) Tj
+1 0 0 1 58 609 Tm (Personal liability: 300000.00) Tj
+1 0 0 1 58 592 Tm (Deductible: 2500.00            Annual premium: 1840.00) Tj
+1 0 0 1 58 575 Tm (Mortgagee: Example Lending Corporation) Tj
+1 0 0 1 58 558 Tm (Endorsements: Replacement cost, water backup) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000259 00000 n 
+0000000395 00000 n 
+0000001350 00000 n 
+0000001486 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2439
+%%EOF

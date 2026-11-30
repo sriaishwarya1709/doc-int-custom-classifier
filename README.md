@@ -1,0 +1,427 @@
+# Mortgage package classification experiment
+
+**Status: deployed and successfully tested in Sweden Central.** The deployment created
+`mortgage-demo-di-2sjw6ipq4d4ag` and `mortgage2sjw6ipq4d4ag` in
+`rg-mortgage-classifier-demo`, including the private training container and
+operator RBAC assignments. The user-approved storage policy-exclusion tag enabled
+the experiment without enabling account keys or anonymous blob access.
+Classifier `mortgage-demo-20261130002619-7386d7` was trained on 30 PDFs and tested
+on the full 25-page held-out package with automatic splitting. **All nine document
+instances and all eight internal boundaries were correct**, including the
+adjacent bank-statement revisions and repeated W-2. Page-label accuracy, exact
+document precision/recall, and boundary precision/recall were all 100%.
+This is a result on simple synthetic data, not evidence of production accuracy.
+Resources and training data persist until explicitly removed.
+
+Actual service response, metrics, predicted ranges, and nine split PDFs are in
+`demo\runs\b8721c94430848ee814090be7bf1358c`. Confidence ranged from 0.949 to
+0.999; no pages were missing or overlapping. The table below remains the expected
+ground truth; this run's predicted ranges matched it exactly.
+
+## What this demonstrates
+
+A mortgage package does not need bookmarks or manually supplied document
+boundaries for a custom classifier to propose document-instance page ranges.
+This proof of concept learns six document types, detects separate instances,
+and turns the returned ranges into individual synthetic PDFs. It does **not**
+extract mortgage fields, choose the authoritative document revision, deduplicate
+documents, or validate production-scale chunk stitching.
+
+The intended workload is approximately 300 packages per month with 1,000 pages
+per package. The experiment deliberately starts with a smaller, inspectable
+package before testing representative customer data.
+
+## Application architecture
+
+<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
+```mermaid
+flowchart TD
+    subgraph LocalArch["Local Windows execution"]
+        OperatorArch["Operator"]
+        RunnerArch["PowerShell demo scripts"]
+        ProvisionArch["Azure CLI and Bicep"]
+        PackageArch["Held-out 25-page package"]
+        TruthArch["Ground truth for evaluation only"]
+        ResultsArch[("JSON, CSV, and split PDFs")]
+    end
+    subgraph AzureArch["Azure - Sweden Central"]
+        IdentityArch["Microsoft Entra ID"]
+        StorageArch[("Private Blob training container")]
+        LayoutArch["Document Intelligence Layout"]
+        ClassifierArch["Custom classifier with auto splitting"]
+    end
+    OperatorArch -->|"run and authorize"| RunnerArch
+    RunnerArch -->|"provision resources and RBAC"| ProvisionArch
+    ProvisionArch -->|"obtain token and delegation SAS"| IdentityArch
+    ProvisionArch -->|"deploy"| StorageArch
+    ProvisionArch -->|"deploy S0 resource"| LayoutArch
+    ProvisionArch -->|"deploy S0 resource"| ClassifierArch
+    RunnerArch -->|"training PDFs"| LayoutArch
+    LayoutArch -->|"Layout REST results"| RunnerArch
+    RunnerArch -->|"upload PDFs and OCR sidecars"| StorageArch
+    StorageArch -->|"training data via SAS"| ClassifierArch
+    PackageArch -->|"full PDF through local runner"| ClassifierArch
+    ClassifierArch -->|"classes, confidence, page ranges"| RunnerArch
+    TruthArch -->|"score predictions only"| RunnerArch
+    RunnerArch -->|"save measured results"| ResultsArch
+```
+
+Layout and custom classification are API operations on the **same** Document
+Intelligence S0 resource, not two separately deployed services. Requests are
+made by the local runner; Azure does not host the PowerShell application.
+The Blob container is private despite using a reachable public network endpoint.
+
+| Layer | Technology | Version or configuration | Purpose |
+| --- | --- | --- | --- |
+| Local orchestration | PowerShell | Windows PowerShell 5.1 or PowerShell 7 | Generate, train, evaluate, render PDFs |
+| Provisioning | Azure CLI and Bicep | Local CLI installation | Deploy infrastructure and configure access |
+| Document processing | Azure Document Intelligence | REST `2024-11-30`, S0 | Layout preprocessing and custom classification |
+| Training storage | Azure Blob Storage | StorageV2, Standard LRS | PDFs and matching Layout JSON sidecars |
+| Authentication | Microsoft Entra ID | Bearer token and user-delegation SAS | No account keys in the deployed workflow |
+| Evaluation output | Local filesystem | PDF, JSON, CSV | Auditable predictions, metrics, and split documents |
+
+There is no web frontend, application server, database, cache, or message broker.
+Cloud resources hold training data and the classifier; the original mock package,
+ground truth, and output files remain local.
+
+## Component relationships and execution flow
+
+<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
+```mermaid
+flowchart LR
+    subgraph EntryFlow["Entry point"]
+        StartFlow["Start-Demo.ps1"]
+    end
+    subgraph PrepFlow["Preparation"]
+        GenerateFlow["New-MockPackage.ps1"]
+        TestFlow["Test-Demo.ps1"]
+        DeployFlow["Deploy-Infrastructure.ps1"]
+    end
+    subgraph TrainFlow["Invoke-ClassifierExperiment.ps1"]
+        UploadFlow["Upload separate training PDFs"]
+        LayoutFlow["Run Layout on every training PDF"]
+        SidecarFlow["Upload matching PDF OCR JSON"]
+        BuildFlow["Build and await classifier"]
+        AnalyzeFlow["Analyze full package with split auto"]
+    end
+    subgraph OutputFlow["Evaluation"]
+        MeasureFlow["Measure-ClassifierResult.ps1"]
+        CoverageFlow["Require complete unique page coverage"]
+        RenderFlow["MortgageDemo.ps1 PDF renderer"]
+        SaveFlow["Metrics, ranges, and split PDFs"]
+        ReviewFlow["Flag low confidence or unknown classes"]
+    end
+    StartFlow --> GenerateFlow --> TestFlow --> DeployFlow
+    DeployFlow --> UploadFlow --> LayoutFlow --> SidecarFlow
+    SidecarFlow --> BuildFlow --> AnalyzeFlow --> MeasureFlow
+    MeasureFlow --> CoverageFlow --> RenderFlow --> SaveFlow
+    MeasureFlow --> ReviewFlow
+```
+
+1. Generate 30 training PDFs and a separate 25-page package. Only the evaluator
+   reads the package's ground truth.
+2. Run local fixture, regression, and mocked orchestration checks.
+3. Deploy S0 Document Intelligence, storage, its private container, and operator
+   RBAC. Obtain an Entra token and a short-lived user-delegation SAS in memory.
+4. For every training PDF, upload the PDF, run `prebuilt-layout`, and upload the
+   full REST result as a matching `.pdf.ocr.json` sidecar. Train using class prefixes.
+5. Submit the full held-out PDF with REST `split=auto`, poll for completion, and
+   persist the original service response.
+6. Score labels, exact document ranges, and internal boundaries. Save metrics even
+   when coverage is invalid, but refuse to produce split PDFs for missing or
+   overlapping pages. Otherwise render synthetic subsets and mark review cases.
+
+| Component | Responsibility |
+| --- | --- |
+| `Start-Demo.ps1` | End-to-end entry point with explicit deployment and billing consent |
+| `New-MockPackage.ps1` | Generate deterministic synthetic training data, package, and truth |
+| `Deploy-Infrastructure.ps1` | Deploy Bicep, configure RBAC, tokens, and user-delegation SAS |
+| `Invoke-ClassifierExperiment.ps1` | Upload data, run Layout, train, classify, and poll operations |
+| `Measure-ClassifierResult.ps1` | Save scores and predicted ranges; render safe synthetic subsets |
+| `MortgageDemo.ps1` | Shared fixture generation, PDF writing, and boundary scoring helpers |
+| `Test-Demo.ps1` | Local regression checks, including mandatory Layout sidecars |
+| `infra\main.bicep` | Cloud resources, scoped operator roles, and synthetic-storage exception |
+| `infra\main.bicepparam` | Editable Sweden Central deployment parameters |
+
+## Repository contents
+
+The repository includes the code, infrastructure, the reviewed mock package,
+ground truth, and **one actual successful Azure run**. Training PDFs are generated
+locally rather than duplicated in Git; all future run directories and temporary
+test fixtures are ignored.
+
+| Deliverable | Location |
+| --- | --- |
+| Unbookmarked mock package | [25-page PDF](demo/mortgage-package.pdf) |
+| Expected document ranges | [Ground truth](demo/ground-truth.json) |
+| Measured metrics | [metrics.json](demo/runs/b8721c94430848ee814090be7bf1358c/metrics.json) |
+| Predicted classes and boundaries | [predicted-documents.csv](demo/runs/b8721c94430848ee814090be7bf1358c/predicted-documents.csv) |
+| Original service response | [azure-response.json](demo/runs/b8721c94430848ee814090be7bf1358c/azure-response.json) |
+| Run metadata | [run-info.json](demo/runs/b8721c94430848ee814090be7bf1358c/run-info.json) |
+| Nine individual synthetic documents | [Split PDFs](demo/runs/b8721c94430848ee814090be7bf1358c/split-487c9a80990c4920bec8eeb5e933479f) |
+
+## Mock package
+
+`demo\mortgage-package.pdf` is a 25-page, unbookmarked PDF with nine document
+instances across six classes. It has no separators, embedded labels, or
+package-wide page numbers. All identities and amounts are fictitious; every
+page is visibly marked as synthetic. Forms are illustrative, not official forms.
+
+| Pages | Expected document | Challenge |
+| --- | --- | --- |
+| 1 | W-2 | Single-page form |
+| 2-5 | Bank statement | Multi-page document |
+| 6-9 | Revised bank statement | Adjacent same-class instance, same account/period |
+| 10-11 | Pay stub | Earlier period |
+| 12-16 | Tax return | Different schedules within one document |
+| 17-20 | Loan application | Continuation pages with different headings |
+| 21-22 | Insurance declarations | Additional document type |
+| 23-24 | Pay stub | Later period |
+| 25 | W-2 | Exact duplicate of page 1 |
+
+`demo\training` contains five separate samples for each class: 30 PDFs, 90 pages.
+Training and package borrowers/amounts are different. The synthetic layouts are
+deliberately simple; five samples is a service minimum, not evidence of adequate
+real-world training. Use representative, authorized lender documents for a
+production pilot, including scans, varied institutions, mixed schedules,
+unseen types, blank pages, and partially missing documents.
+
+## Run locally
+
+Windows PowerShell 5.1 or PowerShell 7; no Python or additional libraries required.
+From this directory:
+
+```powershell
+# Clone first if you are not already in the project directory.
+git clone https://github.com/sriaishwarya1709/doc-int-custom-classifier.git
+Set-Location .\doc-int-custom-classifier
+
+.\New-MockPackage.ps1
+.\Test-Demo.ps1
+```
+
+The local checks validate the fixtures and scoring harness only. They do not
+run a classifier. The PDF generator creates searchable digital text, not
+scanned images.
+
+## Train and classify on Azure
+
+### Provision everything with Bicep
+
+`infra\main.bicep` deploys an S0 Document Intelligence resource, an HTTPS-only
+Standard LRS storage account, and a private training container. Resource names
+are deterministic per resource group/prefix. Outputs contain no credentials.
+`infra\main.bicepparam` contains editable example parameters for direct Bicep use.
+
+Install [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows)
+and sign in with `az login`. Choose an authorized subscription and resource group;
+the signed-in user needs resource creation and role-assignment permissions
+(for example, Owner on the target resource group, plus resource-group creation
+permission if it does not exist). The template assigns Cognitive Services User
+on Document Intelligence and Storage Blob Data Contributor on the training storage
+account to that operator. Register `Microsoft.CognitiveServices`
+and `Microsoft.Storage` in the subscription if required. Azure CLI installs Bicep
+on first use; `az bicep install` can also install it explicitly.
+
+```powershell
+# Generate fixtures, check the harness, provision infra, train, classify, evaluate.
+.\Start-Demo.ps1 -SubscriptionId 'YOUR-SUBSCRIPTION-ID' `
+    -ResourceGroupName 'rg-mortgage-classifier-demo' -Location 'swedencentral' `
+    -AllowResourceCreation -AllowBillableCalls
+
+# Alternatively, provision/configure only, then invoke the experiment separately.
+.\Deploy-Infrastructure.ps1 -SubscriptionId 'YOUR-SUBSCRIPTION-ID' `
+    -ResourceGroupName 'rg-mortgage-classifier-demo' -AllowResourceCreation
+.\Invoke-ClassifierExperiment.ps1 -AllowBillableCalls
+
+# Non-mutating infrastructure preview; the resource group must already exist.
+.\Deploy-Infrastructure.ps1 -SubscriptionId 'YOUR-SUBSCRIPTION-ID' `
+    -ResourceGroupName 'rg-mortgage-classifier-demo' -Preview
+```
+
+The deployment script explicitly scopes all Azure commands to the supplied
+subscription without changing your active subscription. It obtains an Entra
+access token and generates a two-hour user-delegation training-container SAS in
+memory, setting `DI_ENDPOINT`, `DI_ACCESS_TOKEN`, and
+`DI_TRAINING_CONTAINER_SAS` in the **current PowerShell process**. Account keys
+are disabled by Bicep and never requested. Do not run it in a
+separate PowerShell window if you want to reuse those variables.
+
+This is **demo infrastructure, not a production mortgage-data security baseline**.
+Anonymous blob access and shared-key authentication are disabled. The template
+requests public network endpoints, with Entra/user-delegation SAS authentication,
+so the local uploader and hosted classifier can fetch training data. Subscription
+policy can override that network setting, as it did in this deployment.
+Use synthetic data only. Production design needs approved identity/RBAC,
+private networking with supported service access, secrets management, audit
+logging, retention, data residency, and authorization for borrower information.
+Storage has seven-day blob soft delete, so deleted blobs may still incur storage
+charges during retention. The scripts do not delete resource groups or any
+existing resources automatically. Use a dedicated demo group and remove only
+the demo resources after reviewing their contents.
+
+The training storage resource carries the user-approved `SecurityControl: Ignore`
+tag. The deployed management-group network policy explicitly supports this
+resource-level exclusion. It applies only to this synthetic demo storage account,
+not to the resource group or subscription. Entra authentication, disabled account
+keys, HTTPS-only access, and the private container remain enabled. The exclusion
+may also affect other policies that recognize the tag; do not reuse it for
+production borrower data without security approval.
+
+If storage public networking is still disabled, the script stops without
+attempting training. The tag is specific to this environment, not a universal
+Azure exception. No policy assignments or definitions are modified.
+
+### Use existing infrastructure
+
+Use an existing **S0 Document Intelligence** resource and existing private Blob
+Storage container. The free tier analyzes only the first two pages, so it cannot
+validate this experiment. Configure these variables securely in the same local
+PowerShell process; do not save secrets in source files or paste them into chat:
+
+| Variable | Value |
+| --- | --- |
+| `DI_ENDPOINT` | Resource root URL, e.g. `https://RESOURCE.cognitiveservices.azure.com` |
+| `DI_ACCESS_TOKEN` | Entra token for `https://cognitiveservices.azure.com`, kept in memory; refresh before expiry |
+| `DI_KEY` | Optional fallback for an existing key-enabled resource; not used by deployed infra |
+| `DI_TRAINING_CONTAINER_SAS` | HTTPS container URL with short-lived read/list/create/write user-delegation SAS |
+
+The script prefers Entra tokens and supports keys only for existing key-enabled
+resources. It supports public Azure resource endpoint hostnames, not
+sovereign-cloud endpoints or private custom hostnames.
+
+```powershell
+.\Invoke-ClassifierExperiment.ps1 -AllowBillableCalls
+# Reuse the trained classifier without re-uploading or rebuilding:
+.\Invoke-ClassifierExperiment.ps1 -ClassifierId 'YOUR-CLASSIFIER-ID' `
+    -UseExistingClassifier -AllowBillableCalls
+```
+
+The script uploads only synthetic training PDFs under a unique prefix, runs
+`prebuilt-layout` on each training PDF, and uploads its complete REST result as
+`sample-XX.pdf.ocr.json` alongside the PDF. These Layout results are required for
+API classifier training and incur separate Layout processing charges (90 pages
+for this dataset). It then builds a
+classifier, and submits the **entire 25-page package** without supplying its
+ground-truth ranges. API version is `2024-11-30`. The REST query parameter is
+`split=auto` (the SDK option is called `splitMode`). Default splitting is `none`;
+page-by-page classification alone does not solve document-instance boundaries.
+
+User approval of billable calls was obtained, but actual spending requires the
+resource configuration above. The classification script itself does not provision
+resources; infrastructure creation requires the explicit deployment command.
+The script creates a classifier and training blobs; they persist after the run.
+Remove the specific demo classifier and its corresponding blob prefix in Azure
+when finished. A timed-out client does not cancel a running Azure operation.
+
+## Demonstrate actual results
+
+The committed Azure run detected these document instances:
+
+| Pages | Predicted class | Confidence |
+| --- | --- | --- |
+| 1 | W-2 | 0.949 |
+| 2-5 | Bank statement | 0.999 |
+| 6-9 | Bank statement revision | 0.999 |
+| 10-11 | Pay stub | 0.971 |
+| 12-16 | Tax return | 0.999 |
+| 17-20 | Loan application | 0.999 |
+| 21-22 | Insurance | 0.994 |
+| 23-24 | Pay stub | 0.974 |
+| 25 | Repeated W-2 | 0.949 |
+
+"Revision" and "repeated" describe the fixtures; the model's actual class labels
+were `bank_statement` and `w2`, not revision or duplicate labels.
+
+| Metric | Measured result |
+| --- | --- |
+| Page-label accuracy | 25 of 25 pages correct |
+| Exact document precision and recall | 9 of 9 predicted and expected instances matched |
+| Boundary precision and recall | 8 of 8 internal boundaries matched |
+| Missing or overlapping pages | None |
+| Review flags at the illustrative 0.8 threshold | None |
+
+Each successful run writes a separate directory under `demo\runs` containing:
+
+- `azure-response.json`: original succeeded service response.
+- `run-info.json`: endpoint, classifier ID, API version, split mode, completion time.
+- `predicted-documents.csv`: predicted classes, ranges, confidences, review flags.
+- `metrics.json`: page-label accuracy, exact document precision/recall,
+  boundary precision/recall, missing pages, and overlaps.
+- `split-*\`: PDFs rendered from the synthetic page content using **predicted** ranges.
+
+The renderer reproduces the generated demo pages; it is not a parser or lossless
+splitter for arbitrary customer PDFs. Production splitting must copy the original
+PDF pages using a PDF library and preserve required content/annotations.
+
+The evaluator never merges adjacent documents just because their classes match.
+A merged eight-page bank statement can score 100% page-label accuracy while
+failing document-boundary metrics. Every page must appear exactly once before
+any split output is created. Low confidence (default `< 0.8`) and unrecognized
+classes are flagged for review. This threshold is illustrative, not calibrated.
+High-confidence mistakes and unseen document types can still occur; this is not
+an open-set classifier and the six classes do not provide a universal "other".
+
+For this tiny clean demo, inspect all nine predicted ranges and require exact
+agreement with the table before calling it a successful segmentation proof of
+concept. Do not infer production accuracy from this synthetic result.
+
+Splitting and deduplication are separate tasks. The classifier is not expected
+to decide which statement revision is authoritative. Preserve every instance;
+compare normalized text/fields or page hashes afterward and apply a documented
+version-selection policy with human review.
+
+## Scale and cost implications
+
+300 packages/month x 1,000 pages = **300,000 pages/month**. Classification has its
+own meter; it does not require running custom field extraction on every page.
+If the regional classification price is `C` per 1,000 pages, classification alone
+is approximately **300 x C per month**. Additional extraction on fraction `f` of
+pages at price `E` per 1,000 pages adds approximately **300 x f x E**. Include
+training where applicable, training-data Layout preprocessing (90 pages per demo
+build), storage, transfer, retries, overlaps, and review.
+Current pricing is region/contract-dependent; no dollar quote is claimed here.
+
+Document Intelligence currently documents up to 2,000 pages and 500 MB per paid
+PDF/TIFF request. A 1,000-page package may fit if its byte size does; page count
+alone is not a reason to pre-split. Verify resource tier and current limits.
+A Blob URL avoids embedding bytes but **does not bypass service size limits**.
+
+If a package exceeds limits, split into size-safe chunks with page-offset
+tracking and overlap. Classification can propose boundaries within chunks, but
+chunk-edge reconciliation is a separate untested step: do not concatenate runs
+of the same class across edges. Adjacent same-type instances may be distinct.
+Use overlap evidence, account/period identifiers, layout continuity, and review.
+This 25-page experiment does not validate 1,000-page scale or chunk stitching.
+
+Content Understanding is a separate alternative, not tested by this kit. Its
+size constraints and analyzer/model pricing need an equivalent measured pilot
+before making a cost or accuracy comparison.
+
+## Troubleshooting and cleanup
+
+| Symptom | Action |
+| --- | --- |
+| `az` is not found | Install Azure CLI or add its existing `wbin` folder to this PowerShell process's `PATH` |
+| Resource creation or role assignment denied | Verify the chosen subscription, account, and deployment permissions |
+| Storage public network access disabled | Check whether the environment supports the approved exception tag; otherwise use an approved private-network design |
+| User-delegation SAS creation fails | Verify Storage Blob Data Contributor access, network access, and RBAC propagation |
+| `TrainingContentMissing` | Verify that every PDF has its matching complete Layout REST `.ocr.json` result under the class prefix |
+| Token or SAS expired | Rerun the deployment/configuration script in the same process to refresh credentials |
+| Missing or overlapping predicted pages | Inspect saved metrics and response; no split PDFs are produced |
+| Polling times out | Check the Azure operation before resubmitting; a client timeout does not cancel it |
+
+No scripts delete cloud resources automatically. Remove only the demo classifier
+and its training-blob prefixes, or reviewed resources in the dedicated demo
+resource group, when finished. Failed experiments can leave uploaded training
+data behind. Blob soft delete retains deleted content for seven days.
+Local future results are ignored by Git; do not commit access tokens, SAS URLs,
+account keys, or real borrower documents.
+
+## Sources
+
+- [Custom classification and splitting](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/train/custom-classifier?view=doc-intel-4.0.0)
+- [Document Intelligence service limits](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/service-limits?view=doc-intel-4.0.0)
+- [Build classifier REST API](https://learn.microsoft.com/en-us/rest/api/aiservices/document-classifiers/build-classifier?view=rest-aiservices-v4.0%20%282024-11-30%29)
+- [Classify document REST API](https://learn.microsoft.com/en-us/rest/api/aiservices/document-classifiers/classify-document?view=rest-aiservices-v4.0%20%282024-11-30%29)
+- [Regional Document Intelligence pricing](https://azure.microsoft.com/en-us/pricing/details/document-intelligence/)

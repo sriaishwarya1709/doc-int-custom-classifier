@@ -1,0 +1,21 @@
+# Keep one reviewed synthetic package and successful run; ignore future runs.
+demo/*
+!demo/mortgage-package.pdf
+!demo/ground-truth.json
+!demo/expected-documents.csv
+!demo/runs/
+demo/runs/*
+!demo/runs/b8721c94430848ee814090be7bf1358c/
+demo/runs/b8721c94430848ee814090be7bf1358c/*
+!demo/runs/b8721c94430848ee814090be7bf1358c/azure-response.json
+!demo/runs/b8721c94430848ee814090be7bf1358c/metrics.json
+!demo/runs/b8721c94430848ee814090be7bf1358c/predicted-documents.csv
+!demo/runs/b8721c94430848ee814090be7bf1358c/run-info.json
+!demo/runs/b8721c94430848ee814090be7bf1358c/split-487c9a80990c4920bec8eeb5e933479f/
+
+# Local credentials and compiled deployment artifacts.
+.env
+.env.*
+!.env.example
+infra/*.json
+*.log

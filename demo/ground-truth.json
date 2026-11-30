@@ -1,0 +1,60 @@
+﻿{
+    "evidence":  "Ground truth only - not classifier predictions",
+    "pageCount":  25,
+    "documents":  [
+                      {
+                          "id":  "w2-original",
+                          "docType":  "w2",
+                          "startPage":  1,
+                          "endPage":  1
+                      },
+                      {
+                          "id":  "bank-original",
+                          "docType":  "bank_statement",
+                          "startPage":  2,
+                          "endPage":  5
+                      },
+                      {
+                          "id":  "bank-revised",
+                          "docType":  "bank_statement",
+                          "startPage":  6,
+                          "endPage":  9
+                      },
+                      {
+                          "id":  "paystub-earlier",
+                          "docType":  "pay_stub",
+                          "startPage":  10,
+                          "endPage":  11
+                      },
+                      {
+                          "id":  "tax-return",
+                          "docType":  "tax_return",
+                          "startPage":  12,
+                          "endPage":  16
+                      },
+                      {
+                          "id":  "loan-application",
+                          "docType":  "loan_application",
+                          "startPage":  17,
+                          "endPage":  20
+                      },
+                      {
+                          "id":  "insurance-policy",
+                          "docType":  "insurance",
+                          "startPage":  21,
+                          "endPage":  22
+                      },
+                      {
+                          "id":  "paystub-later",
+                          "docType":  "pay_stub",
+                          "startPage":  23,
+                          "endPage":  24
+                      },
+                      {
+                          "id":  "w2-exact-duplicate",
+                          "docType":  "w2",
+                          "startPage":  25,
+                          "endPage":  25
+                      }
+                  ]
+}
