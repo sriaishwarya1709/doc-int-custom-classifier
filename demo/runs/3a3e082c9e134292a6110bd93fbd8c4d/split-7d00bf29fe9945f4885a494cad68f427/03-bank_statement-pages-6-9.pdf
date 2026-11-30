@@ -1,0 +1,259 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 4
+/Kids [ 4 0 R 8 0 R 10 0 R 12 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+>>
+>>
+/Contents 7 0 R
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+>>
+endobj
+7 0 obj
+<<
+/Length 2074
+>>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Example Community Bank - Account Statement) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/05      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/06      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/07      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/08      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/09      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/10      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/11      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/12      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/13      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/14      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/15      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/16      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/17      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/18      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/19      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/20      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+>>
+>>
+/Contents 9 0 R
+/Parent 2 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 2060
+>>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Account transaction activity) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/08      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/09      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/10      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/11      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/12      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/13      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/14      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/15      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/16      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/17      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/18      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/19      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/20      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/21      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/22      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/23      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+
+endstream
+endobj
+10 0 obj
+<<
+/Type /Page
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+>>
+>>
+/Contents 11 0 R
+/Parent 2 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 2067
+>>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Checking account activity continued) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/11      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/12      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/13      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/14      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/15      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/16      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/17      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/18      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/19      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/20      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/21      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/22      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/23      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/24      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/25      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/26      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+
+endstream
+endobj
+12 0 obj
+<<
+/Type /Page
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+>>
+>>
+/Contents 13 0 R
+/Parent 2 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 2057
+>>
+stream
+BT /F1 10 Tf
+1 0 0 1 68 745 Tm (Statement account summary) Tj
+1 0 0 1 68 728 Tm (Account holder: Sample Borrower 902       Account: TEST-902) Tj
+1 0 0 1 68 711 Tm (Statement period: October 01 - October 31, 2025) Tj
+1 0 0 1 68 694 Tm (Statement issued: November 02, 2025) Tj
+1 0 0 1 68 677 Tm (Beginning balance: 12902.00) Tj
+1 0 0 1 68 660 Tm (Ending balance: 16452.00) Tj
+1 0 0 1 68 643 Tm () Tj
+1 0 0 1 68 626 Tm (Date       Description                 Debit       Credit) Tj
+1 0 0 1 68 609 Tm (10/14      Grocery purchase                  28.00        102.00) Tj
+1 0 0 1 68 592 Tm (10/15      Utility payment                   31.00        104.00) Tj
+1 0 0 1 68 575 Tm (10/16      Transfer                          34.00        106.00) Tj
+1 0 0 1 68 558 Tm (10/17      Payroll deposit                   37.00        108.00) Tj
+1 0 0 1 68 541 Tm (10/18      Grocery purchase                  40.00        110.00) Tj
+1 0 0 1 68 524 Tm (10/19      Utility payment                   43.00        112.00) Tj
+1 0 0 1 68 507 Tm (10/20      Transfer                          46.00        114.00) Tj
+1 0 0 1 68 490 Tm (10/21      Payroll deposit                   49.00        116.00) Tj
+1 0 0 1 68 473 Tm (10/22      Grocery purchase                  52.00        118.00) Tj
+1 0 0 1 68 456 Tm (10/23      Utility payment                   55.00        120.00) Tj
+1 0 0 1 68 439 Tm (10/24      Transfer                          58.00        122.00) Tj
+1 0 0 1 68 422 Tm (10/25      Payroll deposit                   61.00        124.00) Tj
+1 0 0 1 68 405 Tm (10/26      Grocery purchase                  64.00        126.00) Tj
+1 0 0 1 68 388 Tm (10/27      Utility payment                   67.00        128.00) Tj
+1 0 0 1 68 371 Tm (10/28      Transfer                          70.00        130.00) Tj
+1 0 0 1 68 354 Tm (10/01      Payroll deposit                   73.00        132.00) Tj
+1 0 0 1 68 337 Tm (Please review your transactions and report any discrepancies.) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000133 00000 n 
+0000000182 00000 n 
+0000000320 00000 n 
+0000000390 00000 n 
+0000000458 00000 n 
+0000002584 00000 n 
+0000002722 00000 n 
+0000004834 00000 n 
+0000004974 00000 n 
+0000007094 00000 n 
+0000007234 00000 n 
+trailer
+<<
+/Size 14
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+9344
+%%EOF

@@ -1,0 +1,79 @@
+{
+  "evidence": "Azure response evaluated against held-out synthetic ground truth",
+  "pageCount": 25,
+  "predictedDocumentCount": 9,
+  "pageLabelAccuracy": 1.0,
+  "exactDocumentPrecision": 1.0,
+  "exactDocumentRecall": 1.0,
+  "boundaryPrecision": 1.0,
+  "boundaryRecall": 1.0,
+  "reviewThreshold": 0.8,
+  "missingPages": [],
+  "overlappingPages": [],
+  "safePageCoverage": true,
+  "segments": [
+    {
+      "docType": "w2",
+      "startPage": 1,
+      "endPage": 1,
+      "confidence": 0.949,
+      "needsReview": false
+    },
+    {
+      "docType": "bank_statement",
+      "startPage": 2,
+      "endPage": 5,
+      "confidence": 0.999,
+      "needsReview": false
+    },
+    {
+      "docType": "bank_statement",
+      "startPage": 6,
+      "endPage": 9,
+      "confidence": 0.999,
+      "needsReview": false
+    },
+    {
+      "docType": "pay_stub",
+      "startPage": 10,
+      "endPage": 11,
+      "confidence": 0.971,
+      "needsReview": false
+    },
+    {
+      "docType": "tax_return",
+      "startPage": 12,
+      "endPage": 16,
+      "confidence": 0.999,
+      "needsReview": false
+    },
+    {
+      "docType": "loan_application",
+      "startPage": 17,
+      "endPage": 20,
+      "confidence": 0.999,
+      "needsReview": false
+    },
+    {
+      "docType": "insurance",
+      "startPage": 21,
+      "endPage": 22,
+      "confidence": 0.994,
+      "needsReview": false
+    },
+    {
+      "docType": "pay_stub",
+      "startPage": 23,
+      "endPage": 24,
+      "confidence": 0.974,
+      "needsReview": false
+    },
+    {
+      "docType": "w2",
+      "startPage": 25,
+      "endPage": 25,
+      "confidence": 0.949,
+      "needsReview": false
+    }
+  ]
+}

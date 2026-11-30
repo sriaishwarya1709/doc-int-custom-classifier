@@ -1,0 +1,90 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+>>
+>>
+/Contents 7 0 R
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+>>
+endobj
+7 0 obj
+<<
+/Length 882
+>>
+stream
+BT /F2 10 Tf
+1 0 0 1 58 745 Tm (Wage and Tax Statement - Form W-2) Tj
+1 0 0 1 58 728 Tm (Tax year: 2025                  Copy B - Employee record) Tj
+1 0 0 1 58 711 Tm (Employer: Example Manufacturing 901) Tj
+1 0 0 1 58 694 Tm (Employee: Sample Borrower 901             SSN: XXX-XX-0000) Tj
+1 0 0 1 58 677 Tm (1 Wages, tips, other compensation: 152100.00) Tj
+1 0 0 1 58 660 Tm (2 Federal income tax withheld: 8200.00) Tj
+1 0 0 1 58 643 Tm (3 Social security wages: 82000.00) Tj
+1 0 0 1 58 626 Tm (4 Social security tax withheld: 5084.00) Tj
+1 0 0 1 58 609 Tm (5 Medicare wages and tips: 82000.00) Tj
+1 0 0 1 58 592 Tm (6 Medicare tax withheld: 1189.00) Tj
+1 0 0 1 58 575 Tm (12a Code D - Retirement plan contribution: 4100.00) Tj
+1 0 0 1 58 558 Tm (15 State: ZZ       16 State wages: 82000.00) Tj
+1 0 0 1 48 30 Tm (SYNTHETIC TEST DATA - NOT A VALID FINANCIAL OR TAX DOCUMENT) Tj
+ET
+
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000300 00000 n 
+0000000370 00000 n 
+0000000438 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1371
+%%EOF

@@ -12,6 +12,13 @@ demo/runs/b8721c94430848ee814090be7bf1358c/*
 !demo/runs/b8721c94430848ee814090be7bf1358c/predicted-documents.csv
 !demo/runs/b8721c94430848ee814090be7bf1358c/run-info.json
 !demo/runs/b8721c94430848ee814090be7bf1358c/split-487c9a80990c4920bec8eeb5e933479f/
+!demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/
+demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/*
+!demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/azure-response.json
+!demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/metrics.json
+!demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/predicted-documents.csv
+!demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/run-info.json
+!demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/split-7d00bf29fe9945f4885a494cad68f427/
 
 # Local credentials and compiled deployment artifacts.
 .env
@@ -19,3 +26,5 @@ demo/runs/b8721c94430848ee814090be7bf1358c/*
 !.env.example
 infra/*.json
 *.log
+.venv/
+__pycache__/

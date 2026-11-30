@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://mortgage-demo-di-2sjw6ipq4d4ag.cognitiveservices.azure.com",
+  "classifierId": "mortgage-demo-20261130002619-7386d7",
+  "apiVersion": "2024-11-30",
+  "split": "auto",
+  "implementation": "python"
+}

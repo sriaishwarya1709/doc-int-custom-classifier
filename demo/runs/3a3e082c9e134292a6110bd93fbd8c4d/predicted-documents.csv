@@ -1,0 +1,10 @@
+docType,startPage,endPage,confidence,needsReview
+w2,1,1,0.949,False
+bank_statement,2,5,0.999,False
+bank_statement,6,9,0.999,False
+pay_stub,10,11,0.971,False
+tax_return,12,16,0.999,False
+loan_application,17,20,0.999,False
+insurance,21,22,0.994,False
+pay_stub,23,24,0.974,False
+w2,25,25,0.949,False

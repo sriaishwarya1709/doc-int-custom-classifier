@@ -13,12 +13,47 @@ document precision/recall, and boundary precision/recall were all 100%.
 This is a result on simple synthetic data, not evidence of production accuracy.
 Resources and training data persist until explicitly removed.
 
+**Python implementation:** `mortgage_demo.py` now provides generation,
+infrastructure deployment, Layout preprocessing, classifier training, inference,
+evaluation, and original-PDF page copying. The original PowerShell scripts and
+committed Azure results remain available as the initial implementation and evidence.
+
 Actual service response, metrics, predicted ranges, and nine split PDFs are in
 `demo\runs\b8721c94430848ee814090be7bf1358c`. Confidence ranged from 0.949 to
 0.999; no pages were missing or overlapping. The table below remains the expected
 ground truth; this run's predicted ranges matched it exactly.
 
 ## What this demonstrates
+
+### Is this Foundry, and what does the classifier actually do?
+
+This uses **Azure Document Intelligence**, a Foundry Tools service, through its
+Document Intelligence REST API. It is **not** a Foundry agent, Foundry project
+workflow, Azure OpenAI call, or Content Understanding analyzer. There is no LLM
+prompt or agent orchestration in this code.
+
+The custom classifier is a supervised document model trained to recognize six
+classes: `w2`, `bank_statement`, `pay_stub`, `tax_return`, `loan_application`, and
+`insurance`. With `split=auto`, it also proposes the boundaries between document
+instances, even when adjacent instances have the same class. It returns class
+labels, confidence scores, and page numbers in `boundingRegions`; it does **not**
+return separate PDF files or decide which revision is authoritative.
+
+| Stage | What the code sends | Destination | What happens |
+| --- | --- | --- | --- |
+| Generate | Nothing uploaded | Local filesystem | Create 30 separate training PDFs and one held-out 25-page package |
+| Upload training | Only the 30 training PDFs | Private Blob container | Organize samples under classifier and class prefixes |
+| Prepare training | Each training PDF as base64 | Document Intelligence `prebuilt-layout` API | Obtain the complete Layout REST result |
+| Save training features | Matching `.pdf.ocr.json` sidecars | Same Blob container | Make Layout results available for classifier training |
+| Train | Class names and Blob source URLs/prefixes | Custom classifier build API | Service reads training data from Blob and learns the classes |
+| Infer | **Full 25-page PDF as base64, directly** | Custom classifier analyze API with `split=auto` | Return document classes, confidence, and page ranges |
+| Split | No further cloud request | Local Python `pypdf` | Copy the original pages into nine individual PDF files |
+| Evaluate | No further cloud request | Local evaluator | Compare predicted labels and ranges with separate ground truth |
+
+**The 25-page inference package is not uploaded to Blob by this demo.** Blob is
+the training-data source. The original API path can also support document URLs,
+but this implementation deliberately submits the local package directly.
+Ground-truth ranges are never passed to the classifier.
 
 A mortgage package does not need bookmarks or manually supplied document
 boundaries for a custom classifier to propose document-instance page ranges.
@@ -38,7 +73,7 @@ package before testing representative customer data.
 flowchart TD
     subgraph LocalArch["Local Windows execution"]
         OperatorArch["Operator"]
-        RunnerArch["PowerShell demo scripts"]
+        RunnerArch["Python mortgage demo"]
         ProvisionArch["Azure CLI and Bicep"]
         PackageArch["Held-out 25-page package"]
         TruthArch["Ground truth for evaluation only"]
@@ -68,12 +103,13 @@ flowchart TD
 
 Layout and custom classification are API operations on the **same** Document
 Intelligence S0 resource, not two separately deployed services. Requests are
-made by the local runner; Azure does not host the PowerShell application.
+made by the local runner; Azure does not host the Python application.
 The Blob container is private despite using a reachable public network endpoint.
 
 | Layer | Technology | Version or configuration | Purpose |
 | --- | --- | --- | --- |
-| Local orchestration | PowerShell | Windows PowerShell 5.1 or PowerShell 7 | Generate, train, evaluate, render PDFs |
+| Local orchestration | Python and pypdf | Python 3.10+, pypdf 6.x | Generate, train, evaluate, copy original PDF pages |
+| Original implementation | PowerShell | Windows PowerShell 5.1 or PowerShell 7 | Retained reference workflow and initial Azure run |
 | Provisioning | Azure CLI and Bicep | Local CLI installation | Deploy infrastructure and configure access |
 | Document processing | Azure Document Intelligence | REST `2024-11-30`, S0 | Layout preprocessing and custom classification |
 | Training storage | Azure Blob Storage | StorageV2, Standard LRS | PDFs and matching Layout JSON sidecars |
@@ -90,14 +126,14 @@ ground truth, and output files remain local.
 ```mermaid
 flowchart LR
     subgraph EntryFlow["Entry point"]
-        StartFlow["Start-Demo.ps1"]
+        StartFlow["Python all command"]
     end
     subgraph PrepFlow["Preparation"]
-        GenerateFlow["New-MockPackage.ps1"]
-        TestFlow["Test-Demo.ps1"]
-        DeployFlow["Deploy-Infrastructure.ps1"]
+        GenerateFlow["Generate synthetic fixtures"]
+        TestFlow["Local unittest regression checks"]
+        DeployFlow["Deploy Bicep through Azure CLI"]
     end
-    subgraph TrainFlow["Invoke-ClassifierExperiment.ps1"]
+    subgraph TrainFlow["Python train and classify"]
         UploadFlow["Upload separate training PDFs"]
         LayoutFlow["Run Layout on every training PDF"]
         SidecarFlow["Upload matching PDF OCR JSON"]
@@ -105,13 +141,14 @@ flowchart LR
         AnalyzeFlow["Analyze full package with split auto"]
     end
     subgraph OutputFlow["Evaluation"]
-        MeasureFlow["Measure-ClassifierResult.ps1"]
+        MeasureFlow["Evaluate class and boundary predictions"]
         CoverageFlow["Require complete unique page coverage"]
-        RenderFlow["MortgageDemo.ps1 PDF renderer"]
+        RenderFlow["Copy source pages with pypdf"]
         SaveFlow["Metrics, ranges, and split PDFs"]
         ReviewFlow["Flag low confidence or unknown classes"]
     end
-    StartFlow --> GenerateFlow --> TestFlow --> DeployFlow
+    StartFlow --> GenerateFlow --> DeployFlow
+    TestFlow -.->|"validate implementation separately"| StartFlow
     DeployFlow --> UploadFlow --> LayoutFlow --> SidecarFlow
     SidecarFlow --> BuildFlow --> AnalyzeFlow --> MeasureFlow
     MeasureFlow --> CoverageFlow --> RenderFlow --> SaveFlow
@@ -120,7 +157,7 @@ flowchart LR
 
 1. Generate 30 training PDFs and a separate 25-page package. Only the evaluator
    reads the package's ground truth.
-2. Run local fixture, regression, and mocked orchestration checks.
+2. Run local fixture and mocked API regression checks separately with `unittest`.
 3. Deploy S0 Document Intelligence, storage, its private container, and operator
    RBAC. Obtain an Entra token and a short-lived user-delegation SAS in memory.
 4. For every training PDF, upload the PDF, run `prebuilt-layout`, and upload the
@@ -129,10 +166,13 @@ flowchart LR
    persist the original service response.
 6. Score labels, exact document ranges, and internal boundaries. Save metrics even
    when coverage is invalid, but refuse to produce split PDFs for missing or
-   overlapping pages. Otherwise render synthetic subsets and mark review cases.
+   overlapping pages. Otherwise copy original PDF pages and mark review cases.
 
 | Component | Responsibility |
 | --- | --- |
+| `mortgage_demo.py` | Python CLI with `generate`, `deploy`, `run`, `evaluate`, and `all` commands |
+| `test_mortgage_demo.py` | Python regressions for training sidecars, API submission, boundaries, and PDF copying |
+| `requirements.txt` | pypdf dependency; HTTP and orchestration use the Python standard library |
 | `Start-Demo.ps1` | End-to-end entry point with explicit deployment and billing consent |
 | `New-MockPackage.ps1` | Generate deterministic synthetic training data, package, and truth |
 | `Deploy-Infrastructure.ps1` | Deploy Bicep, configure RBAC, tokens, and user-delegation SAS |
@@ -146,7 +186,7 @@ flowchart LR
 ## Repository contents
 
 The repository includes the code, infrastructure, the reviewed mock package,
-ground truth, and **one actual successful Azure run**. Training PDFs are generated
+ground truth, and **the original and Python Azure runs**. Training PDFs are generated
 locally rather than duplicated in Git; all future run directories and temporary
 test fixtures are ignored.
 
@@ -159,6 +199,9 @@ test fixtures are ignored.
 | Original service response | [azure-response.json](demo/runs/b8721c94430848ee814090be7bf1358c/azure-response.json) |
 | Run metadata | [run-info.json](demo/runs/b8721c94430848ee814090be7bf1358c/run-info.json) |
 | Nine individual synthetic documents | [Split PDFs](demo/runs/b8721c94430848ee814090be7bf1358c/split-487c9a80990c4920bec8eeb5e933479f) |
+| Python live-run metrics | [Python metrics](demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/metrics.json) |
+| Python live-run response | [Python Azure response](demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/azure-response.json) |
+| Original pages copied by Python | [Python split PDFs](demo/runs/3a3e082c9e134292a6110bd93fbd8c4d/split-7d00bf29fe9945f4885a494cad68f427) |
 
 ## Mock package
 
@@ -188,21 +231,70 @@ unseen types, blank pages, and partially missing documents.
 
 ## Run locally
 
-Windows PowerShell 5.1 or PowerShell 7; no Python or additional libraries required.
-From this directory:
+Install Python 3.10 or later. Azure CLI is needed for deployment and CLI-based
+Entra authentication, but not for fixture generation or offline evaluation.
 
 ```powershell
 # Clone first if you are not already in the project directory.
 git clone https://github.com/sriaishwarya1709/doc-int-custom-classifier.git
 Set-Location .\doc-int-custom-classifier
 
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r .\requirements.txt
+python .\mortgage_demo.py generate
+python -m unittest -v test_mortgage_demo
+```
+
+The Python tests make no Azure calls and incur no Azure charges. The generator
+creates searchable digital PDFs, not scanned images. It reproduces the same
+fixture design as the initial PowerShell implementation.
+
+The original dependency-free PowerShell workflow is still available:
+
+```powershell
 .\New-MockPackage.ps1
 .\Test-Demo.ps1
 ```
 
-The local checks validate the fixtures and scoring harness only. They do not
-run a classifier. The PDF generator creates searchable digital text, not
-scanned images.
+Both local test suites validate the harness, not production classifier accuracy.
+
+## Run the Python Azure workflow
+
+Sign in with `az login` and choose the authorized subscription. The `all` command
+generates the data, deploys the existing Bicep, prepares Layout training features,
+trains a new classifier, classifies the package, and copies the predicted pages.
+It does not automatically run the unit tests.
+
+```powershell
+python .\mortgage_demo.py all --subscription YOUR-SUBSCRIPTION-ID `
+    --resource-group rg-mortgage-classifier-demo --location swedencentral `
+    --allow-resource-creation --allow-billable-calls
+```
+
+To use the already-trained classifier without rebuilding or reprocessing training:
+
+```powershell
+python .\mortgage_demo.py run --subscription YOUR-SUBSCRIPTION-ID `
+    --endpoint https://YOUR-RESOURCE.cognitiveservices.azure.com `
+    --classifier-id YOUR-CLASSIFIER-ID --existing-classifier --allow-billable-calls
+```
+
+Without `--subscription`, Python accepts `DI_ENDPOINT` and `DI_ACCESS_TOKEN`
+(or an existing resource's `DI_KEY`). Training also requires
+`DI_TRAINING_CONTAINER_SAS`. With `--subscription`, Python obtains and refreshes
+the Entra access token using Azure CLI, ignoring any unrelated environment token.
+The Bicep deployment's returned SAS stays in the `all` process; `deploy` alone
+does not write credentials to disk or set variables in the parent shell.
+
+Evaluate the committed original Azure response offline and split the original
+PDF using Python:
+
+```powershell
+python .\mortgage_demo.py evaluate `
+    --response .\demo\runs\b8721c94430848ee814090be7bf1358c\azure-response.json `
+    --output .\demo\python-offline-evaluation
+```
 
 ## Train and classify on Azure
 
@@ -316,7 +408,7 @@ when finished. A timed-out client does not cancel a running Azure operation.
 
 ## Demonstrate actual results
 
-The committed Azure run detected these document instances:
+The committed original Azure run detected these document instances:
 
 | Pages | Predicted class | Confidence |
 | --- | --- | --- |
@@ -341,6 +433,14 @@ were `bank_statement` and `w2`, not revision or duplicate labels.
 | Missing or overlapping pages | None |
 | Review flags at the illustrative 0.8 threshold | None |
 
+**Python live validation:** Python also submitted the full 25-page PDF directly
+to the existing Azure classifier and detected the same nine instances and eight
+boundaries, with 100% label and exact-boundary metrics. This run reused the
+previously trained model rather than retraining it. Python training preprocessing
+and request construction are additionally covered by mocked regression tests.
+Its original-page split outputs are committed under
+`demo\runs\3a3e082c9e134292a6110bd93fbd8c4d`.
+
 Each successful run writes a separate directory under `demo\runs` containing:
 
 - `azure-response.json`: original succeeded service response.
@@ -348,11 +448,15 @@ Each successful run writes a separate directory under `demo\runs` containing:
 - `predicted-documents.csv`: predicted classes, ranges, confidences, review flags.
 - `metrics.json`: page-label accuracy, exact document precision/recall,
   boundary precision/recall, missing pages, and overlaps.
-- `split-*\`: PDFs rendered from the synthetic page content using **predicted** ranges.
+- `split-*\`: PDFs copied from the original source by Python using **predicted** ranges
+  (or rendered from synthetic page content by the original PowerShell version).
 
-The renderer reproduces the generated demo pages; it is not a parser or lossless
-splitter for arbitrary customer PDFs. Production splitting must copy the original
-PDF pages using a PDF library and preserve required content/annotations.
+The **Python** splitter copies the original page objects using `pypdf`, including
+page content and page-level annotations, rather than reconstructing pages from
+extracted text. Document-level features such as digital signatures, bookmarks,
+forms, and attachments require separate preservation policies before use on
+customer PDFs. The original **PowerShell** renderer only reproduces the generated
+demo pages; the committed first-run split PDFs were produced by that renderer.
 
 The evaluator never merges adjacent documents just because their classes match.
 A merged eight-page bank statement can score 100% page-label accuracy while
