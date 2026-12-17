@@ -1,5 +1,100 @@
 # Mortgage package classification experiment
 
+## Studio-native Content Understanding demo
+
+**A separate Content Understanding analyzer is now deployed and tested** on the
+Foundry resource already configured in the combined Studio:
+
+| Setting | Value |
+| --- | --- |
+| Resource | `rg-mortgage-classifier-demo-resource-6417` |
+| Resource group | `rg-mortgage-classifier-demo` |
+| Resource region | Sweden Central |
+| Analyzer ID | `mortgage_package_studio_demo` |
+| API version | `2025-11-01` GA |
+| Completion model | Existing `gpt-5` deployment through the resource's defaults |
+
+This is **not an import or rename of the Document Intelligence classifier**.
+Content Understanding uses descriptive categories and its completion model,
+rather than our 30-document supervised classifier training. Both demos use the
+same held-out 25-page synthetic package. The independently measured Content
+Understanding run also matched **all nine document instances and eight internal
+boundaries**, including adjacent bank-statement revisions. These synthetic
+results do not establish production accuracy or comparative cost.
+
+<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
+```mermaid
+flowchart TD
+    CuDefinition["Six document category descriptions"]
+    CuStudio["Content Understanding Studio"]
+    CuPython["Python create and test workflow"]
+    CuAnalyzer["Mortgage segmentation analyzer"]
+    CuModel["Existing GPT-5 model deployment"]
+    CuPdf["Full 25-page synthetic PDF"]
+    CuResults["Nine category and page-range segments"]
+    CuEvidence["Saved response and local evaluation"]
+    CuDefinition -->|"Create analyzer"| CuPython
+    CuPython -->|"PUT definition"| CuAnalyzer
+    CuStudio -->|"View and test analyzer"| CuAnalyzer
+    CuPdf -->|"Binary API upload"| CuPython
+    CuPython -->|"Analyze PDF"| CuAnalyzer
+    CuAnalyzer -->|"Completion"| CuModel
+    CuModel -->|"Classify and segment"| CuResults
+    CuResults -->|"Compare with local ground truth"| CuEvidence
+```
+
+### Customer demo in Studio
+
+1. Open [Content Understanding Studio Build](https://contentunderstanding.ai.azure.com/build).
+2. In Settings, select the **existing**
+   `rg-mortgage-classifier-demo-resource-6417` Foundry resource. Do not create
+   another resource or deploy additional models for this demo.
+3. Go to **Build**, select **Analyzer list**, select the same resource in its
+   dropdown, and click **Refresh**.
+4. Locate **`mortgage_package_studio_demo`**. Open its analyzer details and use
+   the testing action exposed by Studio to upload
+   [mortgage-package.pdf](demo/mortgage-package.pdf) and run analysis.
+5. Show the predicted categories and page ranges, particularly bank statements
+   at **2-5** and **6-9**. Each analysis incurs Content Understanding/model charges.
+
+The analyzer's Get and List APIs have been verified. The signed-in Studio test
+screen has not been inspected by this coding session, so exact action labels
+may differ. An API-created analyzer does not automatically create a Studio
+authoring project. If an authoring project is required, use the Studio
+classification-project workflow and the same categories in the definition below;
+do not claim the original Document Intelligence model was imported.
+
+| Artifact | Link |
+| --- | --- |
+| Reproducible analyzer definition | [analyzer.json](content-understanding/analyzer.json) |
+| Python create and test workflow | [content_understanding_demo.py](content_understanding_demo.py) |
+| Actual analyzer resource definition | [Saved analyzer](demo/cu-runs/d919e3551cfc49039b2115a632423ad2/analyzer.json) |
+| Actual Content Understanding response | [Azure response](demo/cu-runs/d919e3551cfc49039b2115a632423ad2/azure-response.json) |
+| Separate metrics | [Metrics](demo/cu-runs/d919e3551cfc49039b2115a632423ad2/metrics.json) |
+| Predicted ranges | [CSV](demo/cu-runs/d919e3551cfc49039b2115a632423ad2/predicted-documents.csv) |
+
+After Azure CLI sign-in, test the existing analyzer without recreating it:
+
+```powershell
+python .\content_understanding_demo.py `
+    --subscription YOUR-SUBSCRIPTION-ID `
+    --endpoint https://rg-mortgage-classifier-demo-resource-6417.cognitiveservices.azure.com `
+    --analyzer-id mortgage_package_studio_demo --allow-billable-calls
+```
+
+For a new uniquely named analyzer, add `--create`. The script refuses to
+overwrite an existing analyzer. It uses the current resource defaults and does
+not create Foundry resources or model deployments. It submits the PDF directly
+using `:analyzeBinary`, saves the original response, and evaluates returned
+segments locally. No training samples or ground-truth ranges are sent to this
+analyzer. The resource is in Sweden Central; Content Understanding processing
+location defaults to global for this synthetic demo, so region placement is not
+a data-residency guarantee.
+
+Reference: [Content Understanding classification and Studio workflow](https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/how-to/classification-content-understanding-studio).
+
+## Original Document Intelligence demo
+
 **Status: deployed and successfully tested in Sweden Central.** The deployment created
 `mortgage-demo-di-2sjw6ipq4d4ag` and `mortgage2sjw6ipq4d4ag` in
 `rg-mortgage-classifier-demo`, including the private training container and
@@ -27,7 +122,7 @@ ground truth; this run's predicted ranges matched it exactly.
 
 ### Is this Foundry, and what does the classifier actually do?
 
-This uses **Azure Document Intelligence**, a Foundry Tools service, through its
+The original classifier workflow uses **Azure Document Intelligence**, a Foundry Tools service, through its
 Document Intelligence REST API. It is **not** a Foundry agent, Foundry project
 workflow, Azure OpenAI call, or Content Understanding analyzer. There is no LLM
 prompt or agent orchestration in this code.
@@ -534,9 +629,10 @@ of the same class across edges. Adjacent same-type instances may be distinct.
 Use overlap evidence, account/period identifiers, layout continuity, and review.
 This 25-page experiment does not validate 1,000-page scale or chunk stitching.
 
-Content Understanding is a separate alternative, not tested by this kit. Its
-size constraints and analyzer/model pricing need an equivalent measured pilot
-before making a cost or accuracy comparison.
+Content Understanding has now been tested separately on this synthetic package,
+as described above. Its size constraints and analyzer/model pricing still need
+an equivalent representative pilot before making a production cost or accuracy
+comparison.
 
 ## Troubleshooting and cleanup
 

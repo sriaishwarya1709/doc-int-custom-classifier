@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://rg-mortgage-classifier-demo-resource-6417.cognitiveservices.azure.com",
+  "analyzerId": "mortgage_package_studio_demo",
+  "apiVersion": "2025-11-01",
+  "service": "Content Understanding"
+}

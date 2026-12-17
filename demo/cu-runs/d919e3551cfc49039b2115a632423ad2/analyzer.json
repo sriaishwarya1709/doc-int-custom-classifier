@@ -1,0 +1,77 @@
+{
+  "analyzerId": "mortgage_package_studio_demo",
+  "description": "Mortgage package demo: classify and segment W-2s, bank statements, pay stubs, tax returns, loan applications, and insurance documents. Separate document instances and preserve revisions.",
+  "createdAt": "2026-12-17T04:38:17Z",
+  "lastModifiedAt": "2026-12-17T04:38:17Z",
+  "baseAnalyzerId": "prebuilt-document",
+  "config": {
+    "returnDetails": true,
+    "enableOcr": true,
+    "enableLayout": true,
+    "enableFormula": true,
+    "enableFigureDescription": false,
+    "enableFigureAnalysis": false,
+    "chartFormat": "chartjs",
+    "tableFormat": "html",
+    "contentCategories": {
+      "w2": {
+        "description": "Form W-2 Wage and Tax Statement for an employee and tax year, with numbered wage and withholding boxes. Each separate W-2 is a document instance, including repeated copies."
+      },
+      "bank_statement": {
+        "description": "Bank checking or savings account statement with account holder, statement period, balances, and transaction tables. Continuation activity pages belong to the same statement. A new statement header with a fresh account summary or issue date starts a separate instance, even for the same account and period or a revised statement."
+      },
+      "pay_stub": {
+        "description": "Payroll earnings statement or pay stub with employee, pay period, gross earnings, tax withholding, deductions, net pay, and year-to-date amounts. Payroll detail continuation pages belong to the same pay stub. A fresh pay-period earnings statement starts a new instance."
+      },
+      "tax_return": {
+        "description": "Individual income tax return, Form 1040, and its attached schedules such as Schedule 1, A, and B. Group the return and its related schedules into one document instance, rather than splitting every schedule."
+      },
+      "loan_application": {
+        "description": "Uniform Residential Loan Application and continuation sections for borrower information, assets, liabilities, property, loan terms, declarations, and acknowledgments. Related continuation sections belong to the same application."
+      },
+      "insurance": {
+        "description": "Homeowners insurance declarations and related coverage schedules with insured person, policy number and period, property, coverage amounts, deductible, premium, and mortgagee. Related coverage pages belong to the same policy document."
+      }
+    },
+    "enableSegment": true,
+    "omitContent": false,
+    "segmentPerPage": false,
+    "annotationFormat": "markdown"
+  },
+  "warnings": [],
+  "status": "ready",
+  "processingLocation": "geography",
+  "supportedModels": {
+    "completion": [
+      "gpt-4o",
+      "gpt-4o-mini",
+      "gpt-4.1",
+      "gpt-4.1-mini",
+      "gpt-4.1-nano",
+      "gpt-5",
+      "gpt-5-mini",
+      "gpt-5-nano",
+      "gpt-5.1",
+      "gpt-5.2",
+      "gpt-5.4",
+      "gpt-5.4-mini",
+      "gpt-5.5",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-5.6-luna",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol"
+    ],
+    "embedding": [
+      "text-embedding-3-small",
+      "text-embedding-3-large",
+      "text-embedding-ada-002"
+    ]
+  },
+  "models": {
+    "completion": "gpt-5",
+    "embedding": "prebuilt-analyzer-embedding"
+  }
+}

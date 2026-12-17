@@ -1,0 +1,60 @@
+{
+  "evidence": "Separate Content Understanding live run; not Document Intelligence classifier results",
+  "pageCount": 25,
+  "predictedDocumentCount": 9,
+  "pageLabelAccuracy": 1.0,
+  "exactDocumentPrecision": 1.0,
+  "exactDocumentRecall": 1.0,
+  "boundaryPrecision": 1.0,
+  "boundaryRecall": 1.0,
+  "missingPages": [],
+  "overlappingPages": [],
+  "safePageCoverage": true,
+  "segments": [
+    {
+      "docType": "w2",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "docType": "bank_statement",
+      "startPage": 2,
+      "endPage": 5
+    },
+    {
+      "docType": "bank_statement",
+      "startPage": 6,
+      "endPage": 9
+    },
+    {
+      "docType": "pay_stub",
+      "startPage": 10,
+      "endPage": 11
+    },
+    {
+      "docType": "tax_return",
+      "startPage": 12,
+      "endPage": 16
+    },
+    {
+      "docType": "loan_application",
+      "startPage": 17,
+      "endPage": 20
+    },
+    {
+      "docType": "insurance",
+      "startPage": 21,
+      "endPage": 22
+    },
+    {
+      "docType": "pay_stub",
+      "startPage": 23,
+      "endPage": 24
+    },
+    {
+      "docType": "w2",
+      "startPage": 25,
+      "endPage": 25
+    }
+  ]
+}

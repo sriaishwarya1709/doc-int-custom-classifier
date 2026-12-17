@@ -1,0 +1,10 @@
+docType,startPage,endPage
+w2,1,1
+bank_statement,2,5
+bank_statement,6,9
+pay_stub,10,11
+tax_return,12,16
+loan_application,17,20
+insurance,21,22
+pay_stub,23,24
+w2,25,25
