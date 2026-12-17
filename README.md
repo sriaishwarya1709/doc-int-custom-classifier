@@ -261,6 +261,42 @@ Both local test suites validate the harness, not production classifier accuracy.
 
 ## Run the Python Azure workflow
 
+### Visual browser demo using the deployed classifier
+
+This repository now includes a **local browser demo**. It is not Document
+Intelligence Studio, and it does not require a new Foundry resource or model
+deployment. Python verifies the existing classifier at startup, then serves
+the page on localhost. Azure credentials remain server-side.
+
+After installing dependencies and signing in with Azure CLI:
+
+```powershell
+.\.venv\Scripts\python.exe .\demo_server.py `
+    --subscription YOUR-SUBSCRIPTION-ID `
+    --endpoint https://YOUR-RESOURCE.cognitiveservices.azure.com `
+    --classifier-id YOUR-CLASSIFIER-ID --allow-billable-calls
+```
+
+Open **http://localhost:8765**, select **Use 25-page sample**, inspect the PDF
+preview, and click **Analyze with Azure (billable)**. Show the nine predicted
+document ranges, especially the adjacent bank statements at pages 2-5 and 6-9.
+Download the split PDFs as a ZIP, predicted ranges as CSV, or the original Azure
+response as JSON. You may also choose a different synthetic PDF.
+
+The browser workflow does not use ground truth or claim an accuracy percentage.
+It checks that every original page is covered exactly once before creating split
+downloads, and flags low-confidence or unknown classes for review. Missing or
+overlapping pages block splitting while still displaying the returned ranges.
+
+Uploads and results persist locally under `demo\ui-runs`, ignored by Git.
+This demo binds only to localhost, permits uploads only from its own page, accepts
+PDFs up to 20 MB and 2,000 pages, and allows one analysis at a time. Use synthetic
+data only; this is not an authenticated multi-user production application.
+Closing the browser does not cancel a submitted Azure analysis. Stop the server
+with Ctrl+C. Unit tests: `python -m unittest -v test_mortgage_demo test_demo_server`.
+
+### Command-line workflow
+
 Sign in with `az login` and choose the authorized subscription. The `all` command
 generates the data, deploys the existing Bicep, prepares Layout training features,
 trains a new classifier, classifies the package, and copies the predicted pages.

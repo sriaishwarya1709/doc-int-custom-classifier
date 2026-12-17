@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mortgage Document Classifier Demo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span class="badge">Live Azure Document Intelligence</span>
+    <h1>One mortgage package. Individual documents.</h1>
+    <p>Upload a synthetic PDF. The trained classifier finds document types and boundaries; Python copies the original pages.</p>
+  </header>
+  <section><h2>Connected classifier</h2><div id="model">Checking connection...</div></section>
+  <section>
+    <h2>1. Choose your package</h2>
+    <p>Local demo: synthetic data only. Up to 20 MB. Uploaded files and results are saved locally.</p>
+    <input id="file" type="file" accept="application/pdf">
+    <button id="sample" type="button">Use 25-page sample</button>
+    <p id="selected">No PDF selected.</p>
+    <button id="analyze" type="button" disabled>2. Analyze with Azure (billable)</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="results" hidden>
+    <h2>3. Document boundaries</h2>
+    <p id="summary"></p>
+    <p>This is live inference. Confidence is not an accuracy score. Versions and duplicates are preserved, not resolved.</p>
+    <table><thead><tr><th>Document type</th><th>Pages</th><th>Confidence</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table>
+    <div id="downloads"></div>
+  </section>
+  <section><h2>Package preview</h2><iframe id="preview" title="Selected mortgage PDF"></iframe></section>
+  <footer>This is a local demo interface, not Microsoft Studio or a production borrower-data application.</footer>
+</main>
+</body>
+</html>

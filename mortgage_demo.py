@@ -435,25 +435,14 @@ def train(client, directory, classifier_id, container_url):
     })
 
 
-def evaluate_result(truth, result, threshold=0.8):
+def parse_predictions(result, total, known_classes, threshold=0.8):
+    """Validate inference page ranges without consulting any ground truth."""
     if not 0 <= threshold <= 1:
         raise ValueError("Review threshold must be between zero and one.")
     if result["status"] != "succeeded":
         raise ValueError("Only succeeded Azure results can be evaluated.")
-    total = truth["pageCount"]
-    expected_labels = {}
-    expected = set()
-    for doc in truth["documents"]:
-        start, end = doc["startPage"], doc["endPage"]
-        if not (type(start) is int and type(end) is int and 1 <= start <= end <= total):
-            raise ValueError("Invalid ground-truth range.")
-        expected.add((doc["docType"], start, end))
-        for page in range(start, end + 1):
-            if page in expected_labels:
-                raise ValueError("Ground truth has overlapping pages.")
-            expected_labels[page] = doc["docType"]
-    if total < 1 or len(expected_labels) != total:
-        raise ValueError("Ground truth must cover all pages exactly once.")
+    if type(total) is not int or total < 1:
+        raise ValueError("PDF must have at least one page.")
     owners, segments = {}, []
     for doc in result["analyzeResult"]["documents"]:
         pages = [region["pageNumber"] for region in doc["boundingRegions"]]
@@ -468,13 +457,32 @@ def evaluate_result(truth, result, threshold=0.8):
         segment = {
             "docType": doc["docType"], "startPage": pages[0], "endPage": pages[-1],
             "confidence": confidence,
-            "needsReview": confidence < threshold or doc["docType"] not in expected_labels.values(),
+            "needsReview": confidence < threshold or doc["docType"] not in known_classes,
         }
         segments.append(segment)
         for page in pages:
             owners.setdefault(page, []).append(doc["docType"])
     missing = [page for page in range(1, total + 1) if page not in owners]
     overlaps = [page for page, labels in owners.items() if len(labels) > 1]
+    return sorted(segments, key=lambda doc: (doc["startPage"], doc["endPage"])), owners, missing, sorted(overlaps)
+
+
+def evaluate_result(truth, result, threshold=0.8):
+    total = truth["pageCount"]
+    expected_labels = {}
+    expected = set()
+    for doc in truth["documents"]:
+        start, end = doc["startPage"], doc["endPage"]
+        if not (type(start) is int and type(end) is int and 1 <= start <= end <= total):
+            raise ValueError("Invalid ground-truth range.")
+        expected.add((doc["docType"], start, end))
+        for page in range(start, end + 1):
+            if page in expected_labels:
+                raise ValueError("Ground truth has overlapping pages.")
+            expected_labels[page] = doc["docType"]
+    if total < 1 or len(expected_labels) != total:
+        raise ValueError("Ground truth must cover all pages exactly once.")
+    segments, owners, missing, overlaps = parse_predictions(result, total, set(expected_labels.values()), threshold)
     correct = sum(owners.get(page) == [label] for page, label in expected_labels.items())
     predicted = {(doc["docType"], doc["startPage"], doc["endPage"]) for doc in segments}
     matched = len(expected & predicted)
